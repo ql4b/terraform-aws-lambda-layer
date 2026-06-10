@@ -38,8 +38,8 @@ output "package_size" {
 # SSM parameter outputs
 output "ssm_parameters" {
   description = "SSM parameter names for layer integration"
-  value = {
-    layer_arn     = aws_ssm_parameter.layer_arn.name
-    layer_version = aws_ssm_parameter.layer_version.name
-  }
+  value = var.enable_ssm_parameters ? {
+    layer_arn     = aws_ssm_parameter.layer_arn[0].name
+    layer_version = aws_ssm_parameter.layer_version[0].name
+  } : null
 }

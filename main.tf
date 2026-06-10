@@ -9,7 +9,7 @@ data "archive_file" "layer_zip" {
   
   type        = "zip"
   source_dir  = local.source_dir
-  output_path = "${path.module}/.terraform/tmp/${module.this.id}.zip"
+  output_path = "${path.module}/build/${module.this.id}.zip"
 }
 
 # Lambda layer
@@ -25,10 +25,19 @@ resource "aws_lambda_layer_version" "this" {
   license_info           = var.license_info
   
   depends_on = [data.archive_file.layer_zip]
+
+  lifecycle {
+    precondition {
+      condition     = module.this.id != ""
+      error_message = "A 'name' or 'context' with a name must be provided."
+    }
+  }
 }
 
 # SSM parameters for layer integration
 resource "aws_ssm_parameter" "layer_arn" {
+  count = var.enable_ssm_parameters ? 1 : 0
+
   name  = "/${module.this.id}/layer_arn"
   type  = "String"
   value = aws_lambda_layer_version.this.arn
@@ -37,6 +46,8 @@ resource "aws_ssm_parameter" "layer_arn" {
 }
 
 resource "aws_ssm_parameter" "layer_version" {
+  count = var.enable_ssm_parameters ? 1 : 0
+
   name  = "/${module.this.id}/layer_version"
   type  = "String"
   value = aws_lambda_layer_version.this.version
