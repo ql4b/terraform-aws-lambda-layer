@@ -46,3 +46,9 @@ variable "enable_ssm_parameters" {
   description = "Whether to create SSM parameters for layer ARN and version"
   default     = true
 }
+
+variable "source_url" {
+  type        = string
+  description = "URL to download a pre-built layer zip (e.g. GitHub Release asset)"
+  default     = null
+}

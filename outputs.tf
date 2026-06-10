@@ -27,12 +27,12 @@ output "layer_source_code_size" {
 # Package outputs
 output "package_path" {
   description = "Path to the layer deployment package"
-  value       = local.use_prebuilt_zip ? var.filename : data.archive_file.layer_zip[0].output_path
+  value       = local.layer_filename
 }
 
 output "package_size" {
   description = "Size of the layer deployment package"
-  value       = local.use_prebuilt_zip ? null : data.archive_file.layer_zip[0].output_size
+  value       = local.use_source_dir ? data.archive_file.layer_zip[0].output_size : null
 }
 
 # SSM parameter outputs
