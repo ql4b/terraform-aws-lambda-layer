@@ -20,7 +20,7 @@ variable "compatible_architectures" {
   type        = list(string)
   description = "List of architectures this layer is compatible with"
   default     = ["arm64"]
-  
+
   validation {
     condition = alltrue([
       for arch in var.compatible_architectures : contains(["x86_64", "arm64"], arch)
@@ -39,4 +39,10 @@ variable "license_info" {
   type        = string
   description = "License info for the layer"
   default     = null
+}
+
+variable "enable_ssm_parameters" {
+  type        = bool
+  description = "Whether to create SSM parameters for layer ARN and version"
+  default     = true
 }
