@@ -62,6 +62,7 @@ resource "aws_lambda_layer_version" "this" {
 
 # SSM parameters for layer integration
 resource "aws_ssm_parameter" "layer_arn" {
+  #checkov:skip=CKV2_AWS_34:Value is a non-secret resource identifier, so SecureString is not needed.
   count = var.enable_ssm_parameters ? 1 : 0
 
   name  = "/${module.this.id}/layer_arn"
@@ -72,6 +73,7 @@ resource "aws_ssm_parameter" "layer_arn" {
 }
 
 resource "aws_ssm_parameter" "layer_version" {
+  #checkov:skip=CKV2_AWS_34:Value is a non-secret resource identifier, so SecureString is not needed.
   count = var.enable_ssm_parameters ? 1 : 0
 
   name  = "/${module.this.id}/layer_version"
